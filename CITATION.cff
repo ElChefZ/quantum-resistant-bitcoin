@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: report
+title: "Toward a Quantum-Resistant Bitcoin Architecture"
+version: "2.2"
+date-released: 2026-12-06
+authors:
+  - alias: ElChefZ
+license: CC-BY-4.0
+repository-code: "https://github.com/ElChefZ/quantum-resistant-bitcoin"
+keywords:
+  - bitcoin
+  - post-quantum cryptography
+  - quantum computing
+  - BIP-360
+  - hash-based signatures

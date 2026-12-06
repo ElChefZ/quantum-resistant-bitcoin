@@ -1,0 +1,66 @@
+# Toward a Quantum-Resistant Bitcoin Architecture
+
+A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.2 (final), December 2026.**
+
+📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.2.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
+
+## Plain-language guide in 8 languages
+
+A short guide for non-specialists explains what the study is about before you read it.
+
+| Language | Guide | PDF |
+| --- | --- | --- |
+| English | [en.md](guide/en.md) | [en.pdf](guide/pdf/en.pdf) |
+| 中文 (简体) | [zh.md](guide/zh.md) | [zh.pdf](guide/pdf/zh.pdf) |
+| हिन्दी | [hi.md](guide/hi.md) | [hi.pdf](guide/pdf/hi.pdf) |
+| Español | [es.md](guide/es.md) | [es.pdf](guide/pdf/es.pdf) |
+| العربية | [ar.md](guide/ar.md) | [ar.pdf](guide/pdf/ar.pdf) |
+| Français | [fr.md](guide/fr.md) | [fr.pdf](guide/pdf/fr.pdf) |
+| বাংলা | [bn.md](guide/bn.md) | [bn.pdf](guide/pdf/bn.pdf) |
+| Português | [pt.md](guide/pt.md) | [pt.pdf](guide/pdf/pt.pdf) |
+
+The Chinese, Hindi, Spanish, Arabic, French and Bengali translations have not yet been reviewed by native speakers. Corrections are welcome through issues or pull requests.
+
+## Main findings
+
+- **Signatures are the weak point, not mining.** A cryptographically relevant quantum computer would break Bitcoin's ECDSA and Schnorr signatures; proof of work and hash functions would hold.
+- **A larger curve does not help.** Moving from 256 to 384 bits raises the quantum requirement by only about 1.5× in logical qubits and 3.5× in gates.
+- **Hiding keys and authorizing spends are separate jobs.** P2MR (BIP-360) reduces exposure at rest but adds no post-quantum signatures; on-spend attacks need a new signature scheme.
+- **Block space is the cost.** Under a P2MR baseline, post-quantum spends weigh 1.9× to 14× as much as today's Taproot key-path spend.
+- **Exposure is substantial and partly behavioral.** Available estimates put roughly 30% of supply behind already-revealed public keys, with address reuse a large share.
+- **The case for acting now rests on migration time**, not on a prediction of when a capable machine will exist.
+
+## Repository contents
+
+| Path | Contents |
+| --- | --- |
+| `paper/` | The study, version 2.2, as PDF and DOCX |
+| `guide/` | Plain-language guide in Markdown, one file per language |
+| `guide/pdf/` | The same guide as PDF |
+| `code/weight_model.py` | The weight model behind every block-space figure (Python 3, standard library only) |
+
+## Reproducing the block-space figures
+
+```bash
+python3 code/weight_model.py
+```
+
+The output matches the chart and tables in section 6 and the appendix of the study.
+
+## Scope and limitations
+
+This is a systematization of published work, not new cryptanalysis. It runs no experiments or benchmarks of its own, makes no prediction of when a capable quantum computer will exist, and is not investment advice. The proposals it discusses are drafts and research; none has an activation date. Every key claim is tied to its source in the references table of the study.
+
+## How to cite
+
+See [`CITATION.cff`](CITATION.cff), or:
+
+> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.2. https://github.com/ElChefZ/quantum-resistant-bitcoin
+
+## Contributing
+
+Issues and pull requests are welcome, especially corrections backed by a source and reviews of the translations by native speakers.
+
+## License
+
+Text, figures and documents are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). Code is licensed under the [MIT License](LICENSE).
