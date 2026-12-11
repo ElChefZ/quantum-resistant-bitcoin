@@ -1,8 +1,8 @@
 # Toward a Quantum-Resistant Bitcoin Architecture
 
-A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.4, December 11, 2026.**
+A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.5, December 11, 2026.**
 
-📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.4.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
+📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.5.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
 
 ## Plain-language guide in 8 languages
 
@@ -23,7 +23,7 @@ The Chinese, Hindi, Spanish, Arabic, French and Bengali translations have not ye
 
 ## Main findings
 
-- **The thesis in one line: P2MR to hide keys + SHRINCS to sign + early voluntary migration**, with a per-wallet hybrid as optional hardening. A one-page summary is on page 2 of the study.
+- **The thesis in one line: P2MR to hide keys + SHRINCS to sign + early voluntary migration**, with a per-wallet hybrid as optional hardening. A one-page summary is on page 2 of the study. Both public designs of December 2026, the cryptography-upgrade design and Hashcover, share this core; they differ on the Tripwire.
 - **Signatures are the weak point, not mining.** A cryptographically relevant quantum computer would break Bitcoin's ECDSA and Schnorr signatures; proof of work and hash functions would hold.
 - **A larger curve does not help.** Moving from 256 to 384 bits raises the quantum requirement by only about 1.5× in logical qubits and 3.5× in gates.
 - **Hiding keys and authorizing spends are separate jobs.** P2MR (BIP-360) reduces exposure at rest but adds no post-quantum signatures; on-spend attacks need a new signature scheme.
@@ -35,7 +35,7 @@ The Chinese, Hindi, Spanish, Arabic, French and Bengali translations have not ye
 
 | Path | Contents |
 | --- | --- |
-| `paper/` | The study, version 2.4, as PDF and DOCX (versions 2.2 and 2.3 kept for reference) |
+| `paper/` | The study, version 2.5, as PDF and DOCX (earlier versions kept for reference) |
 | `guide/` | Plain-language guide in Markdown, one file per language |
 | `guide/pdf/` | The same guide as PDF |
 | `code/weight_model.py` | The weight model behind every block-space figure (Python 3, standard library only) |
@@ -47,6 +47,12 @@ python3 code/weight_model.py
 ```
 
 The output matches the chart and tables in section 6 and the appendix of the study.
+
+## What changed in v2.5
+
+- Comparison with Hashcover, the minimal proposal (P2MR and SHRINCS only, no P-521, no Tripwire).
+- The study's verdict on the one point the two December 2026 designs disagree on: ship the expectation of disabling elliptic-curve paths together with P2MR, because added later it would seize coins from trees without a SHRINCS leaf. Leave P-521 for a separate decision.
+- No figure changes.
 
 ## What changed in v2.4
 
@@ -68,7 +74,7 @@ This is a systematization of published work, not new cryptanalysis. It runs no e
 
 See [`CITATION.cff`](CITATION.cff), or:
 
-> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.4. https://github.com/ElChefZ/quantum-resistant-bitcoin
+> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.5. https://github.com/ElChefZ/quantum-resistant-bitcoin
 
 ## Contributing
 
