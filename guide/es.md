@@ -1,8 +1,8 @@
 # Bitcoin y las computadoras cuánticas: guía en lenguaje sencillo
 
-6 de diciembre de 2026 · ElChefZ
+11 de diciembre de 2026 · ElChefZ
 
-*Esta guía explica, sin necesidad de conocimientos técnicos, de qué trata el estudio "Toward a Quantum-Resistant Bitcoin Architecture" (versión 2.2). Es un punto de partida y no sustituye al texto completo, que está en inglés.*
+*Esta guía explica, sin necesidad de conocimientos técnicos, de qué trata el estudio "Toward a Quantum-Resistant Bitcoin Architecture" (versión 2.3). Es un punto de partida y no sustituye al texto completo, que está en inglés.*
 
 ## En resumen
 
@@ -57,6 +57,8 @@ En su lugar, el estudio separa tres tareas que requieren herramientas distintas:
 
 La tercera tarea incluye la pregunta más difícil: qué hacer con las monedas cuyos dueños nunca actualicen, incluidas monedas antiguas que pueden estar perdidas. Las opciones van desde no hacer nada, a limitar la velocidad con que pueden gastarse esas monedas, hasta congelarlas tras un plazo largo, con una forma de que los dueños reales demuestren su propiedad. El estudio expone estas opciones y sus ventajas y desventajas; no decide por la comunidad.
 
+**Otros van en la misma dirección.** En diciembre de 2026, un grupo de colaboradores de Bitcoin Core publicó, para su discusión, un diseño que sigue la misma línea: claves ocultas, con firmas basadas en hash (SHRINCS) como protección frente a las computadoras cuánticas. Todavía es una discusión, no un código terminado.
+
 ## El costo: espacio en el bloque
 
 Las firmas seguras frente a computadoras cuánticas son mucho más grandes que las actuales. Un bloque de Bitcoin tiene un límite de tamaño fijo, así que transacciones más grandes significan menos transacciones por bloque y, cuando la demanda es alta, comisiones más altas.
@@ -103,6 +105,7 @@ El estudio completo es técnico y está en inglés, pero sigue el mismo orden qu
 
 | Si quieres saber | Lee |
 | --- | --- |
+| Un resumen de la tesis en una página | Página 2, "Thesis at a glance" |
 | Cómo el estudio clasifica la evidencia y los términos clave | Sección 1 |
 | Qué necesitaría una computadora cuántica y por qué una curva más grande no ayuda | Sección 2 |
 | Cuántas monedas están expuestas y por qué difieren las estimaciones | Sección 3 |

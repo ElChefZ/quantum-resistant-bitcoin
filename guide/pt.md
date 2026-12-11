@@ -1,8 +1,8 @@
 # Bitcoin e computadores quânticos: guia em linguagem simples
 
-6 de dezembro de 2026 · ElChefZ
+11 de dezembro de 2026 · ElChefZ
 
-*Este guia explica, sem exigir conhecimento técnico, do que trata o estudo "Toward a Quantum-Resistant Bitcoin Architecture" (versão 2.2). É um ponto de partida e não substitui o texto completo, que está em inglês.*
+*Este guia explica, sem exigir conhecimento técnico, do que trata o estudo "Toward a Quantum-Resistant Bitcoin Architecture" (versão 2.3). É um ponto de partida e não substitui o texto completo, que está em inglês.*
 
 ## Em resumo
 
@@ -57,6 +57,8 @@ Em vez disso, o estudo separa três tarefas que pedem ferramentas diferentes:
 
 A terceira tarefa inclui a pergunta mais difícil: o que fazer com moedas cujos donos nunca atualizarem, inclusive moedas antigas que podem estar perdidas. As opções vão de não fazer nada, a limitar a velocidade com que essas moedas podem ser gastas, até congelá-las depois de um prazo longo, com uma forma de os donos reais provarem a posse. O estudo apresenta essas opções e seus prós e contras; não decide pela comunidade.
 
+**Outros seguem a mesma linha.** Em dezembro de 2026, um grupo de contribuidores do Bitcoin Core publicou, para discussão, um projeto que vai na mesma direção: chaves escondidas, com assinaturas baseadas em hash (SHRINCS) como proteção contra computadores quânticos. Ainda é uma discussão, não um código pronto.
+
 ## O custo: espaço no bloco
 
 Assinaturas seguras contra computadores quânticos são muito maiores que as de hoje. Um bloco do Bitcoin tem um limite fixo de tamanho, então transações maiores significam menos transações por bloco e, quando a demanda está alta, taxas maiores.
@@ -103,6 +105,7 @@ O estudo completo é técnico e está em inglês, mas segue a mesma ordem deste 
 
 | Se você quer saber | Leia |
 | --- | --- |
+| Um resumo da tese em uma página | Página 2, "Thesis at a glance" |
 | Como o estudo classifica as evidências e os termos principais | Seção 1 |
 | Do que um computador quântico precisaria e por que uma curva maior não ajuda | Seção 2 |
 | Quantas moedas estão expostas e por que as estimativas diferem | Seção 3 |

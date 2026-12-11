@@ -1,8 +1,8 @@
 # Bitcoin et les ordinateurs quantiques : guide en langage simple
 
-6 décembre 2026 · ElChefZ
+11 décembre 2026 · ElChefZ
 
-*Ce guide explique, sans connaissances techniques préalables, de quoi traite l'étude « Toward a Quantum-Resistant Bitcoin Architecture » (version 2.2). C'est un point de départ, qui ne remplace pas le texte complet, rédigé en anglais.*
+*Ce guide explique, sans connaissances techniques préalables, de quoi traite l'étude « Toward a Quantum-Resistant Bitcoin Architecture » (version 2.3). C'est un point de départ, qui ne remplace pas le texte complet, rédigé en anglais.*
 
 ## L'essentiel
 
@@ -57,6 +57,8 @@ L'étude distingue plutôt trois tâches qui demandent des outils différents :
 
 La troisième tâche comprend la question la plus difficile : que faire des pièces dont les propriétaires ne mettront jamais à jour leur portefeuille, y compris des pièces anciennes peut-être perdues ? Les options vont de ne rien faire, à limiter la vitesse à laquelle ces pièces peuvent être dépensées, jusqu'à les geler après un long délai, avec un moyen pour les vrais propriétaires de prouver leur possession. L'étude présente ces options avec leurs avantages et inconvénients ; elle ne tranche pas à la place de la communauté.
 
+**D'autres vont dans le même sens.** En décembre 2026, un groupe de contributeurs de Bitcoin Core a publié, pour discussion, une conception qui suit la même ligne : des clés masquées, avec des signatures fondées sur le hachage (SHRINCS) comme protection contre les ordinateurs quantiques. Il s'agit encore d'une discussion, pas d'un code terminé.
+
 ## Le compromis : l'espace dans les blocs
 
 Les signatures sûres face aux ordinateurs quantiques sont bien plus volumineuses que celles d'aujourd'hui. Un bloc Bitcoin a une taille limite fixe : des transactions plus lourdes signifient moins de transactions par bloc et, quand la demande est forte, des frais plus élevés.
@@ -103,6 +105,7 @@ L'étude complète est technique et rédigée en anglais, mais elle suit le mêm
 
 | Si vous voulez savoir | Lisez |
 | --- | --- |
+| Un résumé de la thèse en une page | Page 2, « Thesis at a glance » |
 | Comment l'étude évalue les preuves et définit les termes clés | Section 1 |
 | Ce dont un ordinateur quantique aurait besoin et pourquoi une courbe plus grande n'aide pas | Section 2 |
 | Combien de pièces sont exposées et pourquoi les estimations divergent | Section 3 |

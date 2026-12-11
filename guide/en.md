@@ -1,8 +1,8 @@
 # Bitcoin and Quantum Computers: A Plain-Language Guide
 
-December 6, 2026 · ElChefZ
+December 11, 2026 · ElChefZ
 
-*This guide explains, without technical background, what the study "Toward a Quantum-Resistant Bitcoin Architecture" (version 2.2) is about. It is a starting point, not a replacement for the full text.*
+*This guide explains, without technical background, what the study "Toward a Quantum-Resistant Bitcoin Architecture" (version 2.3) is about. It is a starting point, not a replacement for the full text.*
 
 ## The short version
 
@@ -57,6 +57,8 @@ Instead, the study separates three jobs that need different tools:
 
 The third job includes the hardest question: what to do with coins whose owners never upgrade, including early coins that may be lost. Options range from doing nothing, to limiting how fast such coins can be spent, to freezing them after a long deadline with a way for real owners to prove ownership. The study lays out these options and their trade-offs; it does not decide for the community.
 
+**Others are moving the same way.** In December 2026, a group of Bitcoin Core contributors published a design for discussion that follows the same line: hidden keys, with hash-based signatures (SHRINCS) as the protection against quantum computers. It is still a discussion, not finished code.
+
 ## The trade-off: block space
 
 Quantum-safe signatures are much larger than today's. A Bitcoin block has a fixed size limit, so larger transactions mean fewer of them per block and, when demand is high, higher fees.
@@ -103,6 +105,7 @@ The full study is technical, but its structure follows this guide:
 
 | If you want to know | Read |
 | --- | --- |
+| A one-page summary of the thesis | Page 2, "Thesis at a glance" |
 | How the study grades evidence and key terms | Section 1 |
 | What a quantum computer would need and why a bigger curve does not help | Section 2 |
 | How many coins are exposed and why estimates differ | Section 3 |
