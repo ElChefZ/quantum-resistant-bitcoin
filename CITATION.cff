@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: report
 title: "Toward a Quantum-Resistant Bitcoin Architecture"
-version: "2.5"
-date-released: 2026-12-11
+version: "2.6"
+date-released: 2026-12-12
 authors:
   - alias: ElChefZ
 license: CC-BY-4.0

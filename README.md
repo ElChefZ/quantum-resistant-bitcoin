@@ -1,8 +1,8 @@
 # Toward a Quantum-Resistant Bitcoin Architecture
 
-A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.5, December 11, 2026.**
+A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.6, December 12, 2026.**
 
-📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.5.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
+📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.6.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
 
 ## Plain-language guide in 8 languages
 
@@ -35,7 +35,7 @@ The Chinese, Hindi, Spanish, Arabic, French and Bengali translations have not ye
 
 | Path | Contents |
 | --- | --- |
-| `paper/` | The study, version 2.5, as PDF and DOCX (earlier versions kept for reference) |
+| `paper/` | The study, version 2.6, as PDF and DOCX (earlier versions kept for reference) |
 | `guide/` | Plain-language guide in Markdown, one file per language |
 | `guide/pdf/` | The same guide as PDF |
 | `code/weight_model.py` | The weight model behind every block-space figure (Python 3, standard library only) |
@@ -47,6 +47,13 @@ python3 code/weight_model.py
 ```
 
 The output matches the chart and tables in section 6 and the appendix of the study.
+
+## What changed in v2.6
+
+- Revised verdict on P-521: not a quantum defence, but an optional bridge that keeps xpubs, multisignatures and existing protocols with a wider classical margin while SHRINCS cannot provide them. A standard curve is also better supported than a new Bitcoin-only curve.
+- Note on P-521's provenance (coefficient from an unexplained seed; low practical risk) and on secp256k1's curve shape.
+- Side-by-side table of the two designs' spending paths, and two points it shows: separating paths by leaf version makes a later switch-off of elliptic-curve paths clean, and a hidden elliptic-curve script becomes exposed once the wallet descriptor leaks.
+- No figure changes.
 
 ## What changed in v2.5
 
@@ -74,7 +81,7 @@ This is a systematization of published work, not new cryptanalysis. It runs no e
 
 See [`CITATION.cff`](CITATION.cff), or:
 
-> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.5. https://github.com/ElChefZ/quantum-resistant-bitcoin
+> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.6. https://github.com/ElChefZ/quantum-resistant-bitcoin
 
 ## Contributing
 
