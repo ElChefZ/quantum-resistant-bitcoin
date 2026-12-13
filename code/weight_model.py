@@ -1,10 +1,10 @@
-# Simplified weight model for a 1-input, 2-output spend (v2.2, audited).
+# Simplified weight model for a 1-input, 2-output spend (v2.7, audited).
 # Non-witness: version 4 + input count 1 + input 41 + output count 1
 #   + 2 outputs x 43 (34-byte P2TR/P2MR scriptPubKey) + locktime 4
 #   = 137 bytes = 548 WU.
 # Witness: marker+flag 2, item count, each item with a CompactSize prefix.
-# P2MR script-path spend: control block = 1 + 32*depth (depth >= 1;
-#   depth 0 is anyone-can-spend under BIP-360).
+# P2MR script-path spend: control block = 1 + 32*depth; the model uses depth 1
+#   (BIP-360 v0.13.0 executes depth-0 scripts normally).
 NONWIT = 137 * 4
 LIMIT = 4_000_000
 MAX_ELEM = 520  # BIP-342 push / element limit

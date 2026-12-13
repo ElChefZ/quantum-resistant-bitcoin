@@ -1,8 +1,8 @@
 # Toward a Quantum-Resistant Bitcoin Architecture
 
-A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.6, December 12, 2026.**
+A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.7, December 12, 2026.**
 
-📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.6.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
+📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.7.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
 
 ## Plain-language guide in 8 languages
 
@@ -35,7 +35,7 @@ The Chinese, Hindi, Spanish, Arabic, French and Bengali translations have not ye
 
 | Path | Contents |
 | --- | --- |
-| `paper/` | The study, version 2.6, as PDF and DOCX (earlier versions kept for reference) |
+| `paper/` | The study, version 2.7, as PDF and DOCX (earlier versions kept for reference) |
 | `guide/` | Plain-language guide in Markdown, one file per language |
 | `guide/pdf/` | The same guide as PDF |
 | `code/weight_model.py` | The weight model behind every block-space figure (Python 3, standard library only) |
@@ -47,6 +47,13 @@ python3 code/weight_model.py
 ```
 
 The output matches the chart and tables in section 6 and the appendix of the study.
+
+## What changed in v2.7
+
+- Correction: BIP-360 is now v0.13.0, which executes depth-zero scripts normally. The model's comment said they were anyone-can-spend, which was only true of v0.12.
+- SHRINCS: independent implementations and a Lean formalization, simulated cost of reusing a counter (fee bumps are the likeliest trigger), on-chain privacy of stateful signatures, and the size of a verifier written without a new opcode.
+- The Finney-512 curve candidate (bitcoin/bips #2416) and the first wallet-layer draft for post-quantum keys (bitcoin/bips #2409).
+- No figure changes.
 
 ## What changed in v2.6
 
@@ -81,7 +88,7 @@ This is a systematization of published work, not new cryptanalysis. It runs no e
 
 See [`CITATION.cff`](CITATION.cff), or:
 
-> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.6. https://github.com/ElChefZ/quantum-resistant-bitcoin
+> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.7. https://github.com/ElChefZ/quantum-resistant-bitcoin
 
 ## Contributing
 
