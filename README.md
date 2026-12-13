@@ -1,8 +1,8 @@
 # Toward a Quantum-Resistant Bitcoin Architecture
 
-A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.7, December 12, 2026.**
+A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.8, December 13, 2026.**
 
-📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.7.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
+📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.8.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
 
 ## Plain-language guide in 8 languages
 
@@ -35,7 +35,7 @@ The Chinese, Hindi, Spanish, Arabic, French and Bengali translations have not ye
 
 | Path | Contents |
 | --- | --- |
-| `paper/` | The study, version 2.7, as PDF and DOCX (earlier versions kept for reference) |
+| `paper/` | The study, version 2.8, as PDF and DOCX (earlier versions kept for reference) |
 | `guide/` | Plain-language guide in Markdown, one file per language |
 | `guide/pdf/` | The same guide as PDF |
 | `code/weight_model.py` | The weight model behind every block-space figure (Python 3, standard library only) |
@@ -47,6 +47,16 @@ python3 code/weight_model.py
 ```
 
 The output matches the chart and tables in section 6 and the appendix of the study.
+
+## What changed in v2.8
+
+- Section 2 now carries a second threat line: the classical attacks on elliptic-curve cryptography reported in December 2026, marked as unconfirmed. No paper has been published, no curve has been named, and no attack on secp256k1 has been demonstrated.
+- The classical cost figures are recomputed under the reported model. A 256-bit curve would hold about 2^85 rather than 2^128, and the gain from moving to a 521-bit curve falls from a factor of 2^132 to 2^88.
+- Two places where the study argued from classical margin while section 2 recognised only Shor are corrected: the abstract's bullet on larger curves, and the cross-reference in section 5.
+- What the web actually did: on December 11, 2026 Cloudflare began reissuing over a hundred million certificates, moving certificate-authority and leaf keys from P-256 to P-384, ahead of the P-256 distrust dates (Windows February 23, 2027; Chrome and Edge March 15, 2027).
+- The destination is a larger classical curve, not a post-quantum one. Cloudflare states plainly that P-384 is not post-quantum and calls the move interim guidance while browsers cannot yet trust post-quantum certificates. The signature layer, the same layer Bitcoin must change, has no deployable post-quantum option.
+- Under the reported N/3 model a 384-bit curve holds about 2^128, exactly the margin a 256-bit curve was believed to hold. Treating P-384 as a remedy implies a weakness that scales with field size rather than one specific to a curve's shape, and such a weakness would not spare secp256k1 on account of its Koblitz form. That inference is this study's, not the sources'.
+- Six sources added. No existing figure changes.
 
 ## What changed in v2.7
 
@@ -88,7 +98,7 @@ This is a systematization of published work, not new cryptanalysis. It runs no e
 
 See [`CITATION.cff`](CITATION.cff), or:
 
-> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.7. https://github.com/ElChefZ/quantum-resistant-bitcoin
+> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.8. https://github.com/ElChefZ/quantum-resistant-bitcoin
 
 ## Contributing
 
