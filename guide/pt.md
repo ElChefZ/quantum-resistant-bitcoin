@@ -1,12 +1,13 @@
 # Bitcoin e computadores quânticos: guia em linguagem simples
 
-11 de dezembro de 2026 · ElChefZ
+13 de dezembro de 2026 · ElChefZ
 
-*Este guia explica, sem exigir conhecimento técnico, do que trata o estudo "Toward a Quantum-Resistant Bitcoin Architecture" (versão 2.3). É um ponto de partida e não substitui o texto completo, que está em inglês.*
+*Este guia explica, sem exigir conhecimento técnico, do que trata o estudo "Toward a Quantum-Resistant Bitcoin Architecture" (versão 2.8). É um ponto de partida e não substitui o texto completo, que está em inglês.*
 
 ## Em resumo
 
 - **A ameaça é real, mas ainda não chegou.** Um computador quântico grande o suficiente poderia falsificar as assinaturas digitais que protegem o bitcoin. Nenhuma máquina atual chega perto, e o estudo não arrisca uma data.
+- **Uma segunda ameaça, ainda não confirmada, apareceu em dezembro de 2026.** Relatos descreveram um ataque ao mesmo tipo de criptografia que não precisaria de nenhum computador quântico. Nenhum artigo foi publicado e nenhum ataque à curva do Bitcoin foi demonstrado, mas as empresas que mantêm o sistema de certificados da web começaram a trocar suas chaves em poucos dias.
 - **A mineração não é o ponto fraco.** A mineração e as funções de hash do Bitcoin resistiriam; o que ficaria vulnerável são as assinaturas que provam quem é dono das moedas.
 - **Nem todas as moedas estão igualmente expostas.** Uma moeda fica mais fácil de atacar quando a chave pública do dono já apareceu na blockchain. As estimativas indicam que cerca de 30% de todos os bitcoins estão nessa situação, boa parte por reuso de endereço.
 - **Existe um caminho, e ele custa espaço no bloco.** O estudo propõe esconder as chaves, adicionar assinaturas que computadores quânticos não conseguem quebrar e planejar a migração. As novas assinaturas são maiores, então cada bloco comportaria menos transações.
@@ -32,6 +33,12 @@ Computadores quânticos são medidos em **qubits**. Os qubits de hoje erram com 
 
 A exigência vem de uma estimativa de 2026 feita por pesquisadores do Google e coautores. O circuito exato não foi publicado; os autores o respaldaram com uma prova criptográfica. As exigências caíram muito na última década com métodos melhores, e o hardware continua avançando, mas a distância ainda é grande. O estudo, de propósito, não tenta adivinhar quando ela vai se fechar.
 
+## Um segundo tipo de ameaça
+
+No início de dezembro de 2026, vários relatos descreveram uma fraqueza na criptografia de curvas elípticas, a matemática em que as assinaturas do Bitcoin se apóiam, que não precisaria de computador quântico. O custo relatado foi de centenas de milhões a bilhões de dólares, o que o colocaria ao alcance de um Estado e fora do alcance de atacantes comuns. Nenhum artigo foi publicado, nenhuma curva foi nomeada e nenhum ataque à curva do Bitcoin foi demonstrado. O estudo registra isso como relatado, não como estabelecido.
+
+O que veio depois é informativo por si só. As empresas por trás do sistema de certificados da web não esperaram. A Cloudflare começou a trocar as chaves de mais de cem milhões de certificados, e os navegadores e o Windows marcaram datas no início de 2027 para deixar de confiar nas antigas. A substituição é uma curva comum maior, não uma resistente a computadores quânticos, porque assinaturas resistentes ainda não podem ser usadas naquele sistema. O Bitcoin enfrenta o mesmo dilema.
+
 ## Meu bitcoin está em risco?
 
 Depende de a sua chave pública já estar visível ou não. A maioria dos endereços mostra só uma impressão digital (um hash) da chave, e a chave em si só aparece na blockchain quando você gasta a partir daquele endereço. Isso cria duas situações:
@@ -45,7 +52,7 @@ As estimativas disponíveis indicam que cerca de **30% de todos os bitcoins** es
 
 ## O que o estudo propõe
 
-**Por que não simplesmente aumentar o cadeado?** É a ideia óbvia, e o estudo a examina primeiro. Trocar a curva do Bitcoin de 256 para 384 bits aumentaria a exigência quântica em só cerca de 1,5 vez em qubits. Para um computador quântico isso é um degrau pequeno, não um muro, então uma curva maior compra pouco tempo.
+**Por que não simplesmente aumentar o cadeado?** É a ideia óbvia, e o estudo a examina primeiro. Contra um computador quântico ela falha: mover o Bitcoin para uma curva de 384 bits em vez de 256 aumentaria a exigência em apenas cerca de 1,5 vez em qubits, um passo pequeno e não uma barreira. Ainda assim, uma curva maior vale alguma coisa, por outro motivo. Ela preserva recursos de que as novas assinaturas resistentes abrem mão, e amplia a margem contra os ataques clássicos relatados em dezembro de 2026. O estudo a trata como uma ponte opcional durante a transição, nunca como a resposta.
 
 Em vez disso, o estudo separa três tarefas que pedem ferramentas diferentes:
 
@@ -84,6 +91,7 @@ Chaves que já estão visíveis continuam visíveis. Se o trabalho só começar 
 - Não é recomendação de investimento e não diz se é para comprar, manter ou vender.
 - As propostas discutidas são rascunhos e pesquisa, não regras ativadas, e nenhuma tem data de ativação.
 - Não fez experimentos nem benchmarks próprios; os números vêm das fontes citadas e de um modelo pequeno e reproduzível incluído no apêndice.
+- Não trata o ataque clássico relatado em dezembro de 2026 como estabelecido; trata-o como uma possibilidade que encurtaria o prazo sem mudar quais assinaturas sobrevivem.
 
 ## Glossário
 
@@ -107,7 +115,7 @@ O estudo completo é técnico e está em inglês, mas segue a mesma ordem deste 
 | --- | --- |
 | Um resumo da tese em uma página | Página 2, "Thesis at a glance" |
 | Como o estudo classifica as evidências e os termos principais | Seção 1 |
-| Do que um computador quântico precisaria e por que uma curva maior não ajuda | Seção 2 |
+| Do que um computador quântico precisaria, os ataques clássicos relatados e para que uma curva maior serve de fato | Seção 2 |
 | Quantas moedas estão expostas e por que as estimativas diferem | Seção 3 |
 | Quais assinaturas seguras existem e seus prós e contras | Seção 4 |
 | A arquitetura proposta | Seção 5 |

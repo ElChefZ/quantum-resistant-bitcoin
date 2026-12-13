@@ -1,12 +1,13 @@
 # Bitcoin y las computadoras cuánticas: guía en lenguaje sencillo
 
-11 de diciembre de 2026 · ElChefZ
+13 de diciembre de 2026 · ElChefZ
 
-*Esta guía explica, sin necesidad de conocimientos técnicos, de qué trata el estudio "Toward a Quantum-Resistant Bitcoin Architecture" (versión 2.3). Es un punto de partida y no sustituye al texto completo, que está en inglés.*
+*Esta guía explica, sin necesidad de conocimientos técnicos, de qué trata el estudio "Toward a Quantum-Resistant Bitcoin Architecture" (versión 2.8). Es un punto de partida y no sustituye al texto completo, que está en inglés.*
 
 ## En resumen
 
 - **La amenaza es real, pero todavía no ha llegado.** Una computadora cuántica lo bastante grande podría falsificar las firmas digitales que protegen a bitcoin. Ninguna máquina actual se acerca, y el estudio no se arriesga a dar una fecha.
+- **En diciembre de 2026 apareció una segunda amenaza, aún sin confirmar.** Varios informes describieron un ataque al mismo tipo de criptografía que no necesitaría ningún computador cuántico. No se ha publicado ningún artículo ni se ha demostrado un ataque a la curva de Bitcoin, pero las empresas que sostienen el sistema de certificados de la web empezaron a cambiar sus claves en cuestión de días.
 - **La minería no es el punto débil.** La minería y las funciones hash de Bitcoin resistirían; lo vulnerable son las firmas que prueban quién es el dueño de las monedas.
 - **No todas las monedas están igual de expuestas.** Una moneda es más fácil de atacar cuando la clave pública de su dueño ya apareció en la blockchain. Las estimaciones indican que cerca del 30 % de todos los bitcoins están en esa situación, en buena parte por la reutilización de direcciones.
 - **Hay un camino, y cuesta espacio en el bloque.** El estudio propone ocultar las claves, añadir firmas que las computadoras cuánticas no puedan romper y planificar una migración. Las nuevas firmas son más grandes, así que cada bloque admitiría menos transacciones.
@@ -32,6 +33,12 @@ Las computadoras cuánticas se miden en **cúbits**. Los cúbits actuales comete
 
 La cifra proviene de una estimación de 2026 de investigadores de Google y coautores. El circuito exacto no se publicó; los autores lo respaldaron con una prueba criptográfica. Los requisitos han bajado mucho en la última década gracias a mejores métodos, y el hardware sigue avanzando, pero la distancia todavía es grande. El estudio, a propósito, no intenta adivinar cuándo se cerrará.
 
+## Un segundo tipo de amenaza
+
+A principios de diciembre de 2026, varios informes describieron una debilidad en la criptografía de curvas elípticas, la matemática en la que se apoyan las firmas de Bitcoin, que no necesitaría un computador cuántico. El costo informado fue de cientos de millones a miles de millones de dólares, lo que lo pondría al alcance de un Estado y fuera del alcance de atacantes comunes. No se ha publicado ningún artículo, no se ha nombrado ninguna curva y no se ha demostrado ningún ataque a la curva de Bitcoin. El estudio lo registra como informado, no como establecido.
+
+Lo que vino después es informativo por sí mismo. Las empresas detrás del sistema de certificados de la web no esperaron. Cloudflare empezó a reemplazar las claves de más de cien millones de certificados, y los navegadores y Windows fijaron fechas a principios de 2027 para dejar de confiar en las antiguas. El reemplazo es una curva ordinaria más grande, no una resistente a lo cuántico, porque las firmas resistentes todavía no pueden usarse en ese sistema. Bitcoin enfrenta el mismo dilema.
+
 ## ¿Están en riesgo mis bitcoins?
 
 Depende de si tu clave pública ya es visible. La mayoría de las direcciones muestran solo una huella (un hash) de la clave, y la clave en sí aparece en la blockchain solo cuando gastas desde esa dirección. Eso crea dos situaciones:
@@ -45,7 +52,7 @@ Las estimaciones disponibles indican que cerca del **30 % de todos los bitcoins*
 
 ## Qué propone el estudio
 
-**¿Por qué no simplemente agrandar el candado?** Es la idea obvia, y el estudio la examina primero. Pasar Bitcoin a una curva de 384 bits en lugar de 256 solo aumentaría el requisito cuántico unas 1,5 veces en cúbits. Para una computadora cuántica eso es un escalón pequeño, no un muro, así que una curva más grande compra poco tiempo.
+**¿Por qué no simplemente agrandar el candado?** Es la idea obvia, y el estudio la examina primero. Frente a un computador cuántico fracasa: llevar a Bitcoin a una curva de 384 bits en lugar de 256 elevaría el requisito solo alrededor de 1,5 veces en cubits, un escalón pequeño y no un muro. Aun así, una curva más grande vale algo, por otra razón. Conserva funciones a las que renuncian las nuevas firmas resistentes y amplía el margen frente a los ataques clásicos informados en diciembre de 2026. El estudio la trata como un puente opcional durante la transición, nunca como la respuesta.
 
 En su lugar, el estudio separa tres tareas que requieren herramientas distintas:
 
@@ -84,6 +91,7 @@ Las claves que ya son visibles siguen siéndolo. Si el trabajo empieza solo cuan
 - No es una recomendación de inversión y no dice si comprar, mantener o vender.
 - Las propuestas que analiza son borradores e investigación, no reglas activadas, y ninguna tiene fecha de activación.
 - No realizó experimentos ni pruebas de rendimiento propios; sus cifras provienen de las fuentes citadas y de un modelo pequeño y reproducible incluido en el apéndice.
+- No da por establecido el ataque clásico informado en diciembre de 2026; lo trata como una posibilidad que acortaría los plazos sin cambiar qué firmas sobreviven.
 
 ## Glosario
 
@@ -107,7 +115,7 @@ El estudio completo es técnico y está en inglés, pero sigue el mismo orden qu
 | --- | --- |
 | Un resumen de la tesis en una página | Página 2, "Thesis at a glance" |
 | Cómo el estudio clasifica la evidencia y los términos clave | Sección 1 |
-| Qué necesitaría una computadora cuántica y por qué una curva más grande no ayuda | Sección 2 |
+| Qué necesitaría un computador cuántico, los ataques clásicos informados y para qué sirve realmente una curva más grande | Sección 2 |
 | Cuántas monedas están expuestas y por qué difieren las estimaciones | Sección 3 |
 | Qué firmas seguras existen y sus ventajas y desventajas | Sección 4 |
 | El diseño propuesto | Sección 5 |

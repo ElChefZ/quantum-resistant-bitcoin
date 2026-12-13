@@ -1,12 +1,13 @@
 # Bitcoin et les ordinateurs quantiques : guide en langage simple
 
-11 décembre 2026 · ElChefZ
+13 décembre 2026 · ElChefZ
 
-*Ce guide explique, sans connaissances techniques préalables, de quoi traite l'étude « Toward a Quantum-Resistant Bitcoin Architecture » (version 2.3). C'est un point de départ, qui ne remplace pas le texte complet, rédigé en anglais.*
+*Ce guide explique, sans connaissances techniques préalables, de quoi traite l'étude « Toward a Quantum-Resistant Bitcoin Architecture » (version 2.8). C'est un point de départ, qui ne remplace pas le texte complet, rédigé en anglais.*
 
 ## L'essentiel
 
 - **La menace est réelle, mais elle n'est pas encore là.** Un ordinateur quantique suffisamment grand pourrait falsifier les signatures numériques qui protègent le bitcoin. Aucune machine actuelle n'en approche, et l'étude ne s'avance sur aucune date.
+- **Une seconde menace, non confirmée, est apparue en décembre 2026.** Des rapports ont décrit une attaque contre le même type de cryptographie, qui n'aurait besoin d'aucun ordinateur quantique. Aucun article n'a été publié et aucune attaque contre la courbe de Bitcoin n'a été démontrée, mais les entreprises qui font tourner le système de certificats du web ont commencé à remplacer leurs clés en quelques jours.
 - **Le minage n'est pas le point faible.** Le minage et les fonctions de hachage de Bitcoin tiendraient ; ce sont les signatures, qui prouvent qui possède les pièces, qui céderaient.
 - **Toutes les pièces ne sont pas exposées de la même façon.** Une pièce devient plus facile à attaquer dès que la clé publique de son propriétaire est apparue sur la blockchain. Selon les estimations, environ 30 % de tous les bitcoins sont dans ce cas aujourd'hui, en grande partie à cause de la réutilisation d'adresses.
 - **Une voie existe, et elle coûte de l'espace dans les blocs.** L'étude propose de masquer les clés, d'ajouter des signatures que les ordinateurs quantiques ne peuvent pas casser et de planifier une migration. Les nouvelles signatures sont plus volumineuses, donc chaque bloc contiendrait moins de transactions.
@@ -32,6 +33,12 @@ Les ordinateurs quantiques se mesurent en **qubits**. Les qubits actuels font so
 
 Ce besoin provient d'une estimation de 2026 réalisée par des chercheurs de Google et leurs coauteurs. Le circuit exact n'a pas été publié ; les auteurs l'ont étayé par une preuve cryptographique. Les besoins ont fortement baissé au cours de la dernière décennie grâce à de meilleures méthodes, et le matériel continue de progresser, mais l'écart reste important. L'étude se garde volontairement de deviner quand il sera comblé.
 
+## Un second type de menace
+
+Début décembre 2026, plusieurs rapports ont décrit une faiblesse dans la cryptographie sur courbes elliptiques, les mathématiques sur lesquelles reposent les signatures de Bitcoin, qui n'aurait besoin d'aucun ordinateur quantique. Le coût rapporté allait de centaines de millions à des milliards de dollars, ce qui le mettrait à la portée d'un État et hors de portée des attaquants ordinaires. Aucun article n'a été publié, aucune courbe n'a été nommée et aucune attaque contre la courbe de Bitcoin n'a été montrée. L'étude l'enregistre comme rapporté, non comme établi.
+
+Ce qui a suivi est instructif en soi. Les entreprises derrière le système de certificats du web n'ont pas attendu. Cloudflare a commencé à remplacer les clés de plus de cent millions de certificats, et les navigateurs et Windows ont fixé des dates début 2027 pour cesser de faire confiance aux anciennes. Le remplacement est une courbe ordinaire plus grande, et non une courbe résistante au quantique, car les signatures résistantes ne peuvent pas encore être utilisées dans ce système. Bitcoin fait face au même arbitrage.
+
 ## Mes bitcoins sont-ils en danger ?
 
 Cela dépend de la visibilité de votre clé publique. La plupart des adresses n'affichent qu'une empreinte (un hachage) de la clé, et la clé elle-même n'apparaît sur la blockchain que lorsque vous dépensez depuis cette adresse. Cela crée deux situations :
@@ -45,7 +52,7 @@ Les estimations disponibles indiquent qu'environ **30 % de tous les bitcoins** s
 
 ## Ce que propose l'étude
 
-**Pourquoi ne pas simplement agrandir le cadenas ?** C'est l'idée évidente, et l'étude l'examine en premier. Passer Bitcoin à une courbe de 384 bits au lieu de 256 n'augmenterait le besoin quantique que d'environ 1,5 fois en qubits. Pour un ordinateur quantique, c'est une petite marche, pas un mur : une courbe plus grande ne fait gagner que peu de temps.
+**Pourquoi ne pas simplement agrandir le cadenas ?** C'est l'idée évidente, et l'étude l'examine en premier. Face à un ordinateur quantique, elle échoue : faire passer Bitcoin à une courbe de 384 bits au lieu de 256 n'augmenterait l'exigence que d'environ 1,5 fois en qubits, une petite marche plutôt qu'un mur. Une courbe plus grande garde pourtant une valeur, pour une autre raison. Elle conserve des fonctions auxquelles les nouvelles signatures résistantes renoncent, et elle élargit la marge face aux attaques classiques rapportées en décembre 2026. L'étude la traite comme un pont optionnel pendant la transition, jamais comme la réponse.
 
 L'étude distingue plutôt trois tâches qui demandent des outils différents :
 
@@ -84,6 +91,7 @@ Les clés déjà visibles le restent. Si le travail ne commence qu'une fois qu'u
 - Ce n'est pas un conseil en investissement, et elle ne dit pas s'il faut acheter, conserver ou vendre.
 - Les propositions qu'elle examine sont des brouillons et des travaux de recherche, pas des règles activées, et aucune n'a de date d'activation.
 - Elle n'a mené ni expériences ni mesures de performance propres ; ses chiffres proviennent des sources citées et d'un petit modèle reproductible fourni en annexe.
+- Elle ne tient pas pour établie l'attaque classique rapportée en décembre 2026 ; elle la traite comme une possibilité qui raccourcirait le calendrier sans changer quelles signatures survivent.
 
 ## Glossaire
 
@@ -107,7 +115,7 @@ L'étude complète est technique et rédigée en anglais, mais elle suit le mêm
 | --- | --- |
 | Un résumé de la thèse en une page | Page 2, « Thesis at a glance » |
 | Comment l'étude évalue les preuves et définit les termes clés | Section 1 |
-| Ce dont un ordinateur quantique aurait besoin et pourquoi une courbe plus grande n'aide pas | Section 2 |
+| Ce dont un ordinateur quantique aurait besoin, les attaques classiques rapportées et à quoi sert vraiment une courbe plus grande | Section 2 |
 | Combien de pièces sont exposées et pourquoi les estimations divergent | Section 3 |
 | Quelles signatures sûres existent et leurs compromis | Section 4 |
 | L'architecture proposée | Section 5 |

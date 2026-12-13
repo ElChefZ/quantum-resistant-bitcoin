@@ -1,12 +1,13 @@
 # Bitcoin and Quantum Computers: A Plain-Language Guide
 
-December 11, 2026 · ElChefZ
+December 13, 2026 · ElChefZ
 
-*This guide explains, without technical background, what the study "Toward a Quantum-Resistant Bitcoin Architecture" (version 2.3) is about. It is a starting point, not a replacement for the full text.*
+*This guide explains, without technical background, what the study "Toward a Quantum-Resistant Bitcoin Architecture" (version 2.8) is about. It is a starting point, not a replacement for the full text.*
 
 ## The short version
 
 - **The threat is real but not here yet.** A large enough quantum computer could forge the digital signatures that protect bitcoin. No machine today comes close, and the study makes no prediction of when one will.
+- **A second, unconfirmed threat appeared in December 2026.** Reports described an attack on the same kind of cryptography that would need no quantum computer at all. No paper has been published and no attack on Bitcoin's curve has been demonstrated, but the companies that run the web's certificate system began replacing their keys within days.
 - **Mining is not the weak point.** Bitcoin's mining and its hash functions would hold up; the signatures that prove who owns the coins would not.
 - **Not all coins are equally exposed.** Coins become easier to attack once their owner's public key has appeared on the blockchain. Estimates put roughly 30% of all bitcoin in that position today, much of it because of reused addresses.
 - **There is a path, and it costs block space.** The study proposes hiding keys, adding new signatures that quantum computers cannot break, and planning a migration. The new signatures are larger, so each block would fit fewer transactions.
@@ -32,6 +33,12 @@ Quantum computers are measured in **qubits**. Today's qubits make frequent error
 
 The requirement comes from a 2026 estimate by Google researchers and coauthors. Its exact circuit was not published; the authors backed it with a cryptographic proof instead. Requirements have fallen sharply over the past decade as methods improved, and hardware keeps advancing, but the gap is still large. The study deliberately does not guess when it will close.
 
+## A second kind of threat
+
+In early December 2026 several reports described a weakness in elliptic-curve cryptography, the mathematics Bitcoin signatures rely on, that would need no quantum computer. The reported cost was hundreds of millions to billions of dollars, which would put it within reach of a state and out of reach of ordinary attackers. No paper has been published, no curve has been named, and no attack on Bitcoin's curve has been shown. The study records this as reported, not established.
+
+What happened next is itself informative. The companies behind the web's certificate system did not wait. Cloudflare began replacing the keys in more than a hundred million certificates, and browsers and Windows set dates in early 2027 to stop trusting the old ones. The replacement is a larger ordinary curve, not a quantum-safe one, because quantum-safe signatures cannot yet be used in that system. Bitcoin faces the same trade-off.
+
 ## Is my bitcoin at risk?
 
 It depends on whether your public key is already visible. Most addresses show only a fingerprint (a hash) of the key, and the key itself appears on the blockchain only when you spend from that address. That creates two situations:
@@ -45,7 +52,7 @@ Available estimates suggest that roughly **30% of all bitcoin** sits behind alre
 
 ## What the study proposes
 
-**Why not just make the lock bigger?** It is the obvious idea, and the study checks it first. Moving Bitcoin to a curve of 384 bits instead of 256 would raise the quantum requirement by only about 1.5 times in qubits. For a quantum computer that is a small step, not a wall, so a bigger curve buys little time.
+**Why not just make the lock bigger?** It is the obvious idea, and the study checks it first. Against a quantum computer it fails: moving Bitcoin to a curve of 384 bits instead of 256 would raise the requirement by only about 1.5 times in qubits, a small step rather than a wall. A bigger curve is still worth something, for a different reason. It keeps features that the new quantum-safe signatures give up, and it widens the margin against the classical attacks reported in December 2026. The study treats it as an optional bridge during the transition, never as the answer.
 
 Instead, the study separates three jobs that need different tools:
 
@@ -84,6 +91,7 @@ Keys that are already visible stay visible. If the work begins only once a capab
 - It is not investment advice and does not say whether to buy, hold or sell.
 - The proposals it discusses are drafts and research, not activated rules, and none has an activation date.
 - It did not run its own experiments or benchmarks; its figures come from cited sources and a small, reproducible model included in the appendix.
+- It does not treat the classical attack reported in December 2026 as established; it treats it as a possibility that would shorten the timeline without changing which signatures survive.
 
 ## Glossary
 
@@ -107,7 +115,7 @@ The full study is technical, but its structure follows this guide:
 | --- | --- |
 | A one-page summary of the thesis | Page 2, "Thesis at a glance" |
 | How the study grades evidence and key terms | Section 1 |
-| What a quantum computer would need and why a bigger curve does not help | Section 2 |
+| What a quantum computer would need, the reported classical attacks, and what a bigger curve is actually good for | Section 2 |
 | How many coins are exposed and why estimates differ | Section 3 |
 | Which quantum-safe signatures exist and their trade-offs | Section 4 |
 | The proposed design | Section 5 |
