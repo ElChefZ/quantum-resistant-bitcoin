@@ -1,8 +1,8 @@
 # Toward a Quantum-Resistant Bitcoin Architecture
 
-A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.8, December 13, 2026.**
+A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.9, December 13, 2026.**
 
-📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.8.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
+📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.9.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
 
 ## Plain-language guide in 8 languages
 
@@ -35,7 +35,7 @@ The Chinese, Hindi, Spanish, Arabic, French and Bengali translations have not ye
 
 | Path | Contents |
 | --- | --- |
-| `paper/` | The study, version 2.8, as PDF and DOCX (earlier versions kept for reference) |
+| `paper/` | The study, version 2.9, as PDF and DOCX (earlier versions kept for reference) |
 | `guide/` | Plain-language guide in Markdown, one file per language |
 | `guide/pdf/` | The same guide as PDF |
 | `code/weight_model.py` | The weight model behind every block-space figure (Python 3, standard library only) |
@@ -47,6 +47,14 @@ python3 code/weight_model.py
 ```
 
 The output matches the chart and tables in section 6 and the appendix of the study.
+
+## What changed in v2.9
+
+- Two public challenges are recorded, both of which bear on earlier sections.
+- **CurveSmash** (section 2): an open challenge on the *unrestricted* secp256k1 discrete logarithm. Its leaderboard is easy to misread. Entries are scored as log2 of total work in units of 1,000 AArch64 instructions at a success probability of about 0.39, which is not comparable with the 2^128 group operations quoted for Pollard rho. Qualification baselines sat near 2^129 in that unit and the best listed entries near 2^126, all awaiting review, with submissions describing themselves as conservative accounting controls rather than practical attacks. Read correctly it is mild evidence *against* rapid classical erosion: open, AI-assisted effort on the full curve is landing beside the generic baseline, not far below it.
+- **shrincspl.us** (section 6): the Blockstream and Yukon challenge opened December 3, 2026 has roughly halved the stateless hash-based signature, from the 5,777-byte fallback to reported leaderboard entries around 2,762 to 2,888 bytes. Re-running the appendix model at 2,762 bytes gives 850 vB for a stateless single-signature spend, 5.5x Taproot instead of 10.4x, and 1,562 vB for 2-of-3, 10.1x instead of 19.9x.
+- The draft sizes remain the planning figures: the leading entries are days old, partly agent-found, with essentially no independent cryptanalysis, and Blockstream states the challenge does not change Bitcoin's rules or call for a rapid soft fork.
+- Five sources added. No existing figure changes.
 
 ## What changed in v2.8
 
@@ -98,7 +106,7 @@ This is a systematization of published work, not new cryptanalysis. It runs no e
 
 See [`CITATION.cff`](CITATION.cff), or:
 
-> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.8. https://github.com/ElChefZ/quantum-resistant-bitcoin
+> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.9. https://github.com/ElChefZ/quantum-resistant-bitcoin
 
 ## Contributing
 

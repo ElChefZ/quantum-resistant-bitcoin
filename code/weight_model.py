@@ -1,4 +1,4 @@
-# Simplified weight model for a 1-input, 2-output spend (v2.8, audited).
+# Simplified weight model for a 1-input, 2-output spend (v2.9, audited).
 # Non-witness: version 4 + input count 1 + input 41 + output count 1
 #   + 2 outputs x 43 (34-byte P2TR/P2MR scriptPubKey) + locktime 4
 #   = 137 bytes = 548 WU.
