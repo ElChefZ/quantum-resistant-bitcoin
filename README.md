@@ -1,8 +1,8 @@
 # Toward a Quantum-Resistant Bitcoin Architecture
 
-A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.9, December 13, 2026.**
+A systematization of quantum threats to Bitcoin, post-quantum signature options and migration paths, with a reproducible block-space model. **Version 2.10, December 14, 2026.**
 
-📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.9.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
+📄 **[Read the full study (PDF)](paper/quantum-resistant-bitcoin-architecture-v2.10.pdf)** · 📘 **[Plain-language guide](guide/en.md)**
 
 ## Plain-language guide in 8 languages
 
@@ -35,7 +35,7 @@ The Chinese, Hindi, Spanish, Arabic, French and Bengali translations have not ye
 
 | Path | Contents |
 | --- | --- |
-| `paper/` | The study, version 2.9, as PDF and DOCX (earlier versions kept for reference) |
+| `paper/` | The study, version 2.10, as PDF and DOCX (earlier versions kept for reference) |
 | `guide/` | Plain-language guide in Markdown, one file per language |
 | `guide/pdf/` | The same guide as PDF |
 | `code/weight_model.py` | The weight model behind every block-space figure (Python 3, standard library only) |
@@ -47,6 +47,13 @@ python3 code/weight_model.py
 ```
 
 The output matches the chart and tables in section 6 and the appendix of the study.
+
+## What changed in v2.10
+
+- **Validation cost is now measured, not estimated** (section 6). Two independent benchmarks put SHRINCS stateful verification at 0.53x to 0.81x a Schnorr verification per signature and the stateless fallback at 3.17x to 4.5x, with per-byte costs 10.5x to 43.3x lower. Both conclude that block space binds before validation CPU does. Caveat carried into the text: a Schnorr verification costs between 127 and about 970 SHA-256 compressions depending on hardware SHA acceleration, so the advantage depends on the node having SHA-NI or the ARMv8 crypto extensions. Research item 2 moves from open to partly answered.
+- **A concrete version of the December claims was tested, and failed** (section 2). The 2008 Debian OpenSSL weak-RNG theory was rebuilt and run against the 5.5 million public keys exposed on chain between 2009 and 2012. No key matched across more than thirteen million candidates. The theory also fails on dates: the earliest blocks predate any Linux release of Bitcoin.
+- **A measured base rate for one-time-value reuse** (section 4). The same work found 126 reused ECDSA nonces across 12.8 million signatures and recovered 133 private keys, all from outputs emptied years earlier. That is a count of how often real wallets failed to keep a one-time value unique, which is the requirement SHRINCS's stateful counter reintroduces.
+- Five sources added. No existing figure changes.
 
 ## What changed in v2.9
 
@@ -106,7 +113,7 @@ This is a systematization of published work, not new cryptanalysis. It runs no e
 
 See [`CITATION.cff`](CITATION.cff), or:
 
-> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.9. https://github.com/ElChefZ/quantum-resistant-bitcoin
+> ElChefZ (2026). *Toward a Quantum-Resistant Bitcoin Architecture*, version 2.10. https://github.com/ElChefZ/quantum-resistant-bitcoin
 
 ## Contributing
 
